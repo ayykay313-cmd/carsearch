@@ -130,7 +130,7 @@ deal_score:
   comparable_window_days: 60  # only compare against listings seen in the last N days
 
 ai_summary:
-  enabled: true
+  enabled: false   # AI verdicts off: Telegram messages carry no AI summary
   command: claude             # headless Claude Code; uses your logged-in subscription (ANTHROPIC_API_KEY is removed)
   model: sonnet
   max_listings: 12            # verdicts for the top N listings (+ all priority models)

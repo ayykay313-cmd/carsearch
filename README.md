@@ -37,7 +37,7 @@ runs the 30-minute watch and the daily report on GitHub's servers.
 4. **Add secrets**: repo → *Settings → Secrets and variables → Actions → New repository secret*:
    - `TELEGRAM_BOT_TOKEN`
    - `TELEGRAM_CHAT_ID`
-   - `CLAUDE_CODE_OAUTH_TOKEN` *(optional, for AI verdicts)*: run `claude setup-token` on your
+   - `CLAUDE_CODE_OAUTH_TOKEN` *(not needed: AI verdicts are turned off)*: run `claude setup-token` on your
      computer and paste the token it prints. It uses your Claude subscription, not an API key.
 5. **Test it**: repo → *Actions → Car Watch → Run workflow*, pick `watch`, then `daily`.
 6. **Turn off the local schedule** so you don't get every alert twice:
@@ -143,13 +143,9 @@ Every listing has a number (`#1`, `#2`, …) and a **👎 #N** button under the 
 Taps are picked up at the start of every run (every 30 minutes in the cloud, every 15 minutes locally).
 Telegram keeps unread taps for 24 hours. `python -m carwatch status` lists everything you've removed.
 
-## AI verdicts (optional)
+## AI verdicts (off)
 
-Top listings in the daily report get a one-line verdict from `claude -p` (Claude Code, headless),
-using your subscription: locally your `claude` login, in the cloud the `CLAUDE_CODE_OAUTH_TOKEN`
-secret. `ANTHROPIC_API_KEY` and other API settings are removed from its environment, so an API key is
-never used. If it's missing or fails, the report goes out without verdicts. The watch skips
-verdicts to stay fast. Turn them off with `ai_summary.enabled: false`.
+AI verdicts are turned off (`ai_summary.enabled: false` in config.yaml), so Telegram messages carry no AI summary. To turn them back on, set it to `true`.
 
 Locally, if `logs/run.log` shows "OAuth access token has expired", run `claude` in a terminal, type
 `/login`, then check:
