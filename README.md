@@ -1,5 +1,9 @@
 # Car Watch
 
+> **Stopped on 16 Dec 2026** (car found). No scheduled runs: GitHub's schedule is removed from
+> `.github/workflows/carwatch.yml` and runs started by cron-job.org are skipped. To restart, restore
+> the `schedule:` block and the job's `if:` line from git history.
+
 Watches UAE used-car sites for hybrids and sends Telegram alerts for **new** matches only, plus price
 drops on cars you've already been told about.
 
